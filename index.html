@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sBrowser</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .toolbar {
+      background: white;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 1000;
+    }
+
+    button {
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    button:hover {
+      background: #e0e0e0;
+    }
+
+    button:active {
+      background: #d0d0d0;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .address-bar-container {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .address-bar {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      background: white;
+    }
+
+    .address-bar:focus {
+      outline: none;
+      border-color: #4CAF50;
+      box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+    }
+
+    .container {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .start-page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+      color: #666;
+      text-align: center;
+      background: white;
+    }
+
+    .start-page.hidden {
+      display: none;
+    }
+
+    .logo {
+      font-size: 48px;
+      font-weight: bold;
+      color: #4CAF50;
+    }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+      width: 100%;
+      max-width: 600px;
+      padding: 0 20px;
+    }
+
+    .shortcut {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .shortcut:hover {
+      background: #f0f0f0;
+      border-color: #4CAF50;
+    }
+
+    .shortcut-title {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .shortcut-url {
+      font-size: 12px;
+      color: #999;
+    }
+
+    webview {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+
+    webview.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button id="backBtn" title="Back">◀</button>
+    <button id="forwardBtn" title="Forward">▶</button>
+    <button id="reloadBtn" title="Reload">⟳</button>
+    <button id="stopBtn" title="Stop">⊗</button>
+
+    <div class="address-bar-container">
+      <input
+        type="text"
+        class="address-bar"
+        id="addressBar"
+        placeholder="Enter URL or search term..."
+      >
+      <button id="goBtn">Go</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="start-page" id="startPage">
+      <div class="logo">sBrowser</div>
+      <div>A simple, privacy-focused browser</div>
+
+      <div class="shortcuts">
+        <div class="shortcut" onclick="navigateTo('https://google.com')">
+          <div class="shortcut-title">Google</div>
+          <div class="shortcut-url">google.com</div>
+        </div>
+        <div class="shortcut" onclick="navigateTo('https://github.com')">
+          <div class="shortcut-title">GitHub</div>
+          <div class="shortcut-url">github.com</div>
+        </div>
+        <div class="shortcut" onclick="navigateTo('https://wikipedia.org')">
+          <div class="shortcut-title">Wikipedia</div>
+          <div class="shortcut-url">wikipedia.org</div>
+        </div>
+        <div class="shortcut" onclick="navigateTo('https://news.ycombinator.com')">
+          <div class="shortcut-title">Hacker News</div>
+          <div class="shortcut-url">news.ycombinator.com</div>
+        </div>
+      </div>
+    </div>
+
+    <webview id="webview" class="hidden"></webview>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

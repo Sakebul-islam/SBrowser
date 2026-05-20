@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(tasklist)",
+      "Bash(findstr -i \"electron\\\\|node\")",
+      "PowerShell(Get-Process *)"
+    ]
+  }
+}

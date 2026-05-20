@@ -1,0 +1,16 @@
+{
+  "name": "sbrowser",
+  "version": "1.0.0",
+  "description": "A simple, privacy-focused Chromium-based browser",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": ["browser", "chromium", "privacy"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "latest"
+  }
+}
